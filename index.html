@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a001f, #000);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* CONTENT */
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+h1 { font-size: 2.5rem; }
+
+/* BUTTON */
+button {
+    padding: 10px 18px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+/* SLIDESHOW */
+.slideshow {
+    width: 90%;
+    max-width: 360px;
+    margin: 25px auto;
+    border-radius: 25px;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+
+    padding: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1s;
+    border-radius: 20px;
+}
+
+.active {
+    opacity: 1;
+    position: relative;
+}
+
+/* ❤️ HEARTS */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: #ff4d6d;
+    animation: floatUp 6s linear forwards;
+    z-index: 0;
+}
+@keyframes floatUp {
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* ✍️ TEXT */
+#typedText {
+    margin-top: 15px;
+    font-size: 1.2rem;
+}
+
+/* 💌 LETTER MODAL (FIXED) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.8);
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999; /* 🔥 FIX */
+}
+
+/* LETTER CARD STYLE */
+.modal-content {
+    background: #fff;
+    color: #333;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 320px;
+    width: 90%;
+
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* 🎆 FIREWORK */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@media (min-width:768px){
+    h1 { font-size: 3rem; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+<h1>Happy Birthday My Love ❤️</h1>
+<p>26 February 2003 💖</p>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+<button onclick="openLetter()">💌 Open Letter</button>
+
+<div class="slideshow">
+    <img src="photo1.jpeg" class="slide active">
+    <img src="photo2.jpeg" class="slide">
+    <img src="photo3.jpeg" class="slide">
+    <img src="photo4.jpeg" class="slide">
+    <img src="photo5.jpeg" class="slide">
+    <img src="photo6.jpeg" class="slide">
+</div>
+
+<div id="typedText"></div>
+</div>
+
+<!-- 💌 LETTER -->
+<div class="modal" id="letterModal" onclick="closeLetter(event)">
+    <div class="modal-content">
+        <h3>For You ❤️</h3>
+        <p>
+        You are my happiness, my peace, my favorite person.  
+        Every moment with you feels magical.  
+        I’m so lucky to have you.  
+        Happy Birthday my love ❤️
+        </p>
+        <br>
+        <button onclick="closeLetter()">Close</button>
+    </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* MUSIC */
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+/* HEARTS */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},250);
+
+/* SLIDES */
+let slides=document.querySelectorAll(".slide");
+let index=0;
+setInterval(()=>{
+    slides[index].classList.remove("active");
+    index=(index+1)%slides.length;
+    slides[index].classList.add("active");
+},3000);
+
+/* TEXT */
+let text="You are the best thing that ever happened to me ❤️";
+let i=0;
+(function type(){
+    if(i<text.length){
+        document.getElementById("typedText").innerHTML+=text[i++];
+        setTimeout(type,40);
+    }
+})();
+
+/* LETTER */
+function openLetter(){
+    document.getElementById("letterModal").style.display="flex";
+}
+
+function closeLetter(e){
+    if(!e || e.target.id==="letterModal"){
+        document.getElementById("letterModal").style.display="none";
+    }
+}
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+
+function createFirework(x,y){
+    for(let i=0;i<60;i++){
+        particles.push({
+            x,y,
+            angle:Math.random()*2*Math.PI,
+            speed:Math.random()*5+2
+        });
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+        p.x+=Math.cos(p.angle)*p.speed;
+        p.y+=Math.sin(p.angle)*p.speed;
+        p.speed*=0.96;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,2,0,Math.PI*2);
+        ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+        ctx.fill();
+
+        if(p.speed<0.5) particles.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+setInterval(()=>{
+    createFirework(Math.random()*canvas.width,Math.random()*canvas.height/2);
+},800);
+
+window.addEventListener("resize",()=>{
+    canvas.width=innerWidth;
+    canvas.height=innerHeight;
+});
+</script>
+
+</body>
+</html>
